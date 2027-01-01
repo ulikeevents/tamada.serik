@@ -4,22 +4,25 @@
    ============================================================ */
 
 :root{
-  --black:#0a0a0a;
-  --black-2:#111112;
-  --black-3:#17171a;
+  /* Warmes Schwarz statt Technik-Schwarz: gleiche Härte, freundlicher. */
+  --black:#0e0c0c;
+  --black-2:#161212;
+  --black-3:#1d1818;
   --red:#e10600;
-  --red-hot:#ff1a10;
-  --white:#ffffff;
-  --grey:#a5a5aa;
-  --line:rgba(255,255,255,.12);
+  --red-hot:#ff2a1c;
+  --sand:#f0c98b;           /* warmer Zweitakzent für Handschrift */
+  --white:#f6f1ec;          /* kein reines Weiß */
+  --grey:#aaa19b;
+  --line:rgba(246,241,236,.13);
 
   --wrap:1200px;
   --pad:clamp(20px,5vw,64px);
-  --sec-y:clamp(72px,11vw,150px);
-  --radius:4px;
+  --sec-y:clamp(84px,12vw,176px);
+  --radius:10px;
 
   --font-display:"Anton","Arial Narrow",Impact,sans-serif;
   --font-body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --font-hand:"Caveat","Segoe Script","Bradley Hand",cursive;
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -53,7 +56,7 @@ a{color:inherit}
 .display{
   font-family:var(--font-display);
   font-weight:400;
-  line-height:.86;
+  line-height:.93;
   letter-spacing:.005em;
   text-transform:uppercase;
   margin:0;
@@ -63,12 +66,12 @@ a{color:inherit}
 }
 .display .line{
   display:block;
-  transform:skewX(-9deg);
+  transform:skewX(-7deg);
   transform-origin:left bottom;
   position:relative;
   z-index:1;
 }
-.display .line--white{color:#f2f2f2;text-shadow:0 3px 0 rgba(0,0,0,.55)}
+.display .line--white{color:var(--white);text-shadow:0 3px 0 rgba(0,0,0,.55)}
 .display .line--red{color:var(--red);text-shadow:0 3px 0 rgba(0,0,0,.55)}
 
 .display{font-size:clamp(2.9rem,9.5vw,7.4rem)}
@@ -102,6 +105,33 @@ a{color:inherit}
 .lead{font-size:clamp(1.05rem,1.5vw,1.3rem);color:#d8d8dc;max-width:58ch;margin:22px 0 0}
 .sec__sub{color:var(--grey);margin:18px 0 0;max-width:60ch}
 
+/* Handschriftliche Einwürfe — der Humor, der in der Typografie sonst fehlt.
+   Bewusst leicht schief und nie über zwei Zeilen. */
+.kritzel{
+  font-family:var(--font-hand);
+  font-size:clamp(1.25rem,2.2vw,1.75rem);
+  font-weight:600;
+  color:var(--sand);
+  margin:14px 0 0;
+  transform:rotate(-2.2deg);
+  transform-origin:left center;
+  display:inline-block;
+  position:relative;
+  padding-left:38px;
+}
+/* kleiner gezeichneter Pfeil davor */
+.kritzel::before{
+  content:"";position:absolute;left:0;top:50%;
+  width:26px;height:10px;
+  border-left:2px solid var(--sand);
+  border-bottom:2px solid var(--sand);
+  border-bottom-left-radius:12px;
+  transform:translateY(-60%) rotate(-8deg);
+  opacity:.75;
+}
+.kritzel--hero{margin-top:18px;font-size:clamp(1.1rem,1.5vw,1.35rem);max-width:30ch}
+.hochzeit__inner .kritzel{transform:rotate(-1.6deg)}
+
 /* ---------- Buttons ---------- */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:.6em;
@@ -114,21 +144,22 @@ a{color:inherit}
   border:2px solid transparent;
   border-radius:var(--radius);
   cursor:pointer;
-  transition:transform .15s ease,background .2s ease,color .2s ease,border-color .2s ease;
-  transform:skewX(-9deg);
+  border-radius:100px;
+  transition:transform .15s ease,background .2s ease,color .2s ease,
+             border-color .2s ease,box-shadow .2s ease;
 }
-.btn--red{background:var(--red);color:#fff}
-.btn--red:hover{background:var(--red-hot);transform:skewX(-9deg) translateY(-2px)}
+.btn--red{background:var(--red);color:#fff;box-shadow:0 6px 22px rgba(225,6,0,.28)}
+.btn--red:hover{background:var(--red-hot);transform:translateY(-2px);box-shadow:0 10px 30px rgba(225,6,0,.4)}
 .btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
-.btn--ghost:hover{border-color:var(--red);color:var(--red);transform:skewX(-9deg) translateY(-2px)}
+.btn--ghost:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px)}
 .btn--lg{padding:1em 2.1em;font-size:clamp(1rem,1.4vw,1.3rem)}
-@media (prefers-reduced-motion:reduce){.btn:hover{transform:skewX(-9deg)}}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
 
 /* ---------- Platzhalter für Bilder ---------- */
 [data-ph]{
   position:relative;
   background:
-    repeating-linear-gradient(135deg,#141416 0 14px,#0e0e10 14px 28px);
+    repeating-linear-gradient(135deg,#1a1515 0 14px,#120f0f 14px 28px);
   overflow:hidden;
 }
 [data-ph]::after{
@@ -142,6 +173,13 @@ a{color:inherit}
   border:1px dashed rgba(225,6,0,.35);
 }
 .has-img::after{display:none}
+/* Vollflächige Hintergründe: Platzhalterhinweis in die Ecke, sonst
+   liegt er mitten im Text der Sektion. */
+.hero__media::after,.hochzeit__bg::after{
+  align-items:flex-end;justify-content:flex-start;
+  padding:0 0 18px 18px;border:0;font-size:.62rem;
+  color:rgba(246,241,236,.22);
+}
 
 /* ---------- Navigation ---------- */
 .nav{
@@ -158,7 +196,7 @@ a{color:inherit}
   font-family:var(--font-display);font-size:1.1rem;
   background:var(--red);color:#fff;
   width:38px;height:38px;display:grid;place-items:center;
-  transform:skewX(-9deg);border-radius:3px;
+  border-radius:9px;
 }
 .nav__logo-txt{font-family:var(--font-display);font-size:.82rem;line-height:1;letter-spacing:.12em}
 .nav__logo-txt b{color:var(--red)}
@@ -245,7 +283,10 @@ a{color:inherit}
 @media (max-width:860px){.grid-2{grid-template-columns:1fr}}
 
 /* ---------- Person ---------- */
-.person__img{aspect-ratio:4/5;border-radius:var(--radius)}
+.person__img{
+  aspect-ratio:4/5;border-radius:18px;
+  background-size:cover;background-position:center top;background-repeat:no-repeat;
+}
 .person__txt p{color:#d0d0d6;margin:24px 0 0}
 .facts{list-style:none;display:flex;gap:30px;flex-wrap:wrap;padding:0;margin:32px 0}
 .facts li{display:flex;flex-direction:column}
@@ -253,14 +294,14 @@ a{color:inherit}
 .facts span{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-top:6px}
 
 /* ---------- Spotify ---------- */
-.spotify{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--black-3)}
+.spotify{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--black-3)}
 .spotify iframe{display:block;width:100%;border:0}
 
 /* Facade: externe Inhalte erst nach Klick laden (DSGVO) */
 .facade{
   position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:16px;text-align:center;padding:48px 24px;min-height:220px;
-  background:repeating-linear-gradient(135deg,#141416 0 14px,#0e0e10 14px 28px);
+  background:repeating-linear-gradient(135deg,#1a1515 0 14px,#120f0f 14px 28px);
 }
 .facade__title{font-family:var(--font-display);font-size:1.4rem;letter-spacing:.05em;text-transform:uppercase}
 .facade__note{color:var(--grey);font-size:.85rem;max-width:46ch;margin:0}
@@ -319,8 +360,7 @@ a{color:inherit}
 .reel__badge{
   position:absolute;top:12px;left:12px;
   background:var(--red);color:#fff;font-weight:700;font-size:.65rem;
-  letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:3px;
-  transform:skewX(-9deg);
+  letter-spacing:.16em;text-transform:uppercase;padding:5px 11px;border-radius:100px;
 }
 .reel__cap{font-weight:600;font-size:.95rem;line-height:1.3}
 .reel__views{font-size:.78rem;color:var(--grey);letter-spacing:.08em}
@@ -328,7 +368,7 @@ a{color:inherit}
 /* ---------- Shop ---------- */
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
 .pcard{
-  border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--black-3);
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--black-3);
   display:flex;flex-direction:column;transition:border-color .25s ease,transform .25s ease;
 }
 .pcard:hover{border-color:rgba(225,6,0,.6);transform:translateY(-4px)}
@@ -340,10 +380,10 @@ a{color:inherit}
    in die Karte überblenden, damit kein harter Block entsteht. */
 .pcard__img.has-img::before{
   content:"";position:absolute;left:0;right:0;bottom:0;height:34%;
-  background:linear-gradient(to top,var(--black-3),rgba(23,23,26,0));
+  background:linear-gradient(to top,var(--black-3),rgba(29,24,24,0));
   pointer-events:none;
 }
-.pcard__img--contain{background-size:contain;background-color:#0d0d10}
+.pcard__img--contain{background-size:contain;background-color:#120f0f}
 .pcard__price{
   font-family:var(--font-display);font-size:1.5rem;color:var(--red);
   margin:0;letter-spacing:.02em;
@@ -358,8 +398,9 @@ a{color:inherit}
 .merch__head{margin-bottom:34px}
 .merch__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
 .merch-cta{
+  border-radius:16px;
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;
-  border:1px solid var(--line);border-radius:6px;background:var(--black-3);
+  border:1px solid var(--line);background:var(--black-3);
   padding:clamp(24px,3vw,40px);
 }
 .merch-cta__txt{max-width:46ch}
@@ -367,7 +408,7 @@ a{color:inherit}
   margin:0 0 8px;text-transform:uppercase;letter-spacing:.02em}
 .merch-cta__txt p{margin:0;color:var(--grey)}
 .mcard{
-  border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--black-3);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--black-3);
   text-decoration:none;transition:border-color .25s,transform .25s;
 }
 .mcard:hover{border-color:rgba(225,6,0,.6);transform:translateY(-4px)}
@@ -378,7 +419,7 @@ a{color:inherit}
 
 /* ---------- Hochzeit ---------- */
 .sec--hochzeit{isolation:isolate;text-align:center;padding-block:clamp(90px,13vw,180px)}
-.hochzeit__bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
+.hochzeit__bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;background-repeat:no-repeat}
 .sec--hochzeit::before{
   content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(to bottom,rgba(8,8,10,.92),rgba(8,8,10,.78));
@@ -393,10 +434,11 @@ a{color:inherit}
 
 /* ---------- Formular ---------- */
 .form{display:flex;flex-direction:column;gap:16px;background:var(--black-2);
-  border:1px solid var(--line);border-radius:8px;padding:clamp(24px,3vw,36px)}
+  border:1px solid var(--line);border-radius:18px;padding:clamp(24px,3vw,36px)}
 .form label{display:flex;flex-direction:column;gap:7px;font-size:.78rem;
   letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--grey)}
 .form input,.form select,.form textarea{
+  border-radius:10px;
   font-family:var(--font-body);font-size:1rem;color:#fff;
   background:#0b0b0d;border:1px solid var(--line);border-radius:4px;padding:12px 14px;
   letter-spacing:normal;text-transform:none;
