@@ -35,8 +35,9 @@ diese Adresse gesagt hat.
 
 ## Pfad-Unabhängigkeit
 
-Die Seite läuft heute unter `/tamada.serik/` und später direkt unter einer
-eigenen Domain. Deshalb:
+Die Seite läuft unter der eigenen Domain an der Wurzel, über
+`ulikeevents.github.io/tamada.serik/` aber weiterhin in einem Unterordner.
+Beides muss funktionieren. Deshalb:
 
 - **Keine absoluten Pfade** (`/assets/…`) in `href`, `src` oder CSS.
   Relativ verlinken, oder den Pfad im Skript aus dem Repo-Namen ableiten.
@@ -44,6 +45,11 @@ eigenen Domain. Deshalb:
   ausgeliefert. Ihr Startseiten-Link wird per JavaScript gesetzt; der
   Repo-Name `tamada.serik` steht dort als Konstante.
 - Vor dem Veröffentlichen beide Fälle prüfen: Unterordner und Wurzel.
+
+Auf der Domain laufen Dienste, die nichts mit dieser Seite zu tun haben und
+bei DNS-Arbeiten unangetastet bleiben: `track.tamadaserik.com` (CNAME auf
+`fanlink.tv`, Musik-Smartlinks), der MX-Record für E-Mail und der
+TXT-Record der Facebook-Verifizierung.
 
 ---
 

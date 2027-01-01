@@ -118,14 +118,40 @@ Pfad nach einem QR-Code aussieht.
 
 ---
 
-## Veröffentlichen (GitHub Pages)
+## Veröffentlichen
 
-1. Änderungen nach `main` bringen.
-2. Repo → *Settings* → *Pages* → **Source: GitHub Actions**.
-3. Der Workflow `.github/workflows/pages.yml` veröffentlicht bei jedem Push auf `main`.
+Die Seite liegt auf **https://tamadaserik.com** und wird von GitHub Pages
+ausgeliefert. Jeder Push auf `main` geht über
+`.github/workflows/pages.yml` automatisch live — rund eine Minute später.
 
-Eigene Domain: in *Settings → Pages → Custom domain* eintragen und beim
-Domain-Anbieter einen CNAME auf `<user>.github.io` setzen.
+### Wie die Domain angebunden ist
+
+| Wo | Eintrag | Wert |
+|---|---|---|
+| STRATO DNS | A (Apex) | `185.199.108.153` |
+| STRATO DNS | CNAME `www` | `ulikeevents.github.io` |
+| Repo | `CNAME` | `tamadaserik.com` |
+| GitHub | Settings → Pages → Custom domain | `tamadaserik.com` |
+| GitHub | Enforce HTTPS | aktiv |
+
+Das Zertifikat stellt GitHub selbst aus und erneuert es automatisch. Bei
+STRATO wird **kein** SSL gebucht — STRATO-Zertifikate funktionieren laut
+deren eigener Hilfe nicht, sobald ein eigener A-Record gesetzt ist.
+
+Beim A-Record bietet STRATO nur ein IP-Feld an, deshalb steht dort nur eine
+der vier GitHub-Adressen. Das reicht: Die Codes im Songbook zeigen auf die
+Domain, nicht auf die IP — ein Wechsel wäre ein Feld in der STRATO-Oberfläche.
+
+`ulikeevents.github.io/tamada.serik/` leitet auf die eigene Domain weiter,
+alte Links bleiben also gültig.
+
+### Finger weg von diesen DNS-Einträgen
+
+Auf derselben Domain laufen Dienste, die nichts mit dieser Seite zu tun haben:
+
+- `track.tamadaserik.com` → CNAME auf `fanlink.tv` (Musik-Smartlinks)
+- **MX** → `smtpin.rzone.de` (E-Mail)
+- **TXT** → `facebook-domain-verification=…`
 
 ---
 
