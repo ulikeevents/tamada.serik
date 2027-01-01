@@ -22,6 +22,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
+      # Gedruckte QR-Adressen duerfen nicht veralten: bricht ab, wenn die
+      # Seiten unter lied/ nicht zum Stand von songlinks.json passen.
+      - name: Songlinks pruefen
+        run: python3 tools/build-songlinks.py --check
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

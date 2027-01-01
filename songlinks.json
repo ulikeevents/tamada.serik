@@ -1,0 +1,20 @@
+{
+  "_hinweis": [
+    "Ziele der QR-Codes aus dem gedruckten Songbook.",
+    "Jeder Schlüssel wird zur Adresse /lied/<schlüssel>/ auf der Website.",
+    "",
+    "REGEL: Ein Schlüssel, der einmal gedruckt ist, wird NIE umbenannt",
+    "und NIE entfernt. Ein gedruckter QR-Code lässt sich nicht zurückrufen.",
+    "Das Ziel (url) darf jederzeit geändert werden — der Schlüssel nicht.",
+    "",
+    "Nach jeder Änderung:  python3 tools/build-songlinks.py",
+    "Danach die erzeugten Seiten unter lied/ mit committen."
+  ],
+
+  "lieder": {
+    "silvester-k7m": {
+      "titel": "Silvester",
+      "url": ""
+    }
+  }
+}

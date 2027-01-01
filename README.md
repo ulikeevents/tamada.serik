@@ -90,6 +90,34 @@ Optional für maximale Sauberkeit: Google Fonts lokal einbinden statt von Google
 
 ---
 
+## QR-Codes fürs Songbook
+
+Adressen nach dem Muster `/lied/<kurzname>/` leiten sofort zu einem Video
+weiter. Sie sind für die QR-Codes im gedruckten Songbook gedacht, stehen
+nirgends verlinkt und tragen `noindex`.
+
+**Neues Lied eintragen:**
+
+1. In `songlinks.json` unter `lieder` ergänzen:
+   ```json
+   "silvester-k7m": { "titel": "Silvester", "url": "https://www.youtube.com/watch?v=…" }
+   ```
+2. `python3 tools/build-songlinks.py`
+3. Die erzeugten Dateien unter `lied/` mitcommitten.
+
+Ein Eintrag ohne `url` erzeugt die Adresse trotzdem — sie zeigt dann einen
+freundlichen Hinweis statt weiterzuleiten. So kann ein QR-Code schon gedruckt
+werden, bevor das Video online ist.
+
+> **Gedruckte Adressen werden nie umbenannt oder gelöscht.** Nur das Ziel
+> ändert sich. Das Skript bricht ab, wenn eine bereits erzeugte Adresse aus
+> `songlinks.json` verschwindet. Siehe `CLAUDE.md`.
+
+Unbekannte Adressen landen auf `404.html`, die einen Hinweis zeigt, wenn der
+Pfad nach einem QR-Code aussieht.
+
+---
+
 ## Veröffentlichen (GitHub Pages)
 
 1. Änderungen nach `main` bringen.
