@@ -99,6 +99,14 @@
     el.classList.add("has-img");
   }
 
+  /* ================= BILDER ================================ */
+  function initBilder() {
+    var b = CFG.bilder || {};
+    setImage($(".hero__media"), b.hero);
+    setImage($(".person__img"), b.portraet);
+    setImage($(".hochzeit__bg"), b.hochzeit);
+  }
+
   /* ================= SPOTIFY =============================== */
   function initSpotify() {
     var mount = $("#spotify-mount");
@@ -551,6 +559,7 @@
   /* ================= START ================================= */
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
+    initBilder();
     initSpotify();
     initYouTube();
     initReels();

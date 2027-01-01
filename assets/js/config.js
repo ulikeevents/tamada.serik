@@ -11,8 +11,8 @@ window.SITE_CONFIG = {
   /* ---------- 1. SPOTIFY ------------------------------------
      playlistId = der Teil nach /playlist/ in deinem Link.      */
   spotify: {
-    playlistId: "21z1aHXXPzCI5xrRwXcPJc",
-    artistUrl: ""   // z.B. "https://open.spotify.com/artist/xxxx"
+    playlistId: "21z1aHXXPzCI5xrRwXcPJc",          // alle Songs, chronologisch
+    artistUrl: "https://open.spotify.com/artist/4kK0CSyFxCWvoz56FkUmFX"
   },
 
   /* ---------- 2. YOUTUBE MUSIKVIDEOS ------------------------
@@ -95,6 +95,16 @@ window.SITE_CONFIG = {
     instagram: "",
     tiktok: "",
     youtube: "https://www.youtube.com/@tamadaserik",
-    spotify: ""
+    spotify: "https://open.spotify.com/artist/4kK0CSyFxCWvoz56FkUmFX"
+  },
+
+  /* ---------- 7. BILDER -------------------------------------
+     Leere Felder zeigen einen markierten Platzhalter.          */
+  bilder: {
+    // Der YouTube-Banner (hero-banner.jpg) taugt hier nicht: er bringt
+    // eigenen Text mit, der hinter der Überschrift durchscheint.
+    hero:     "assets/img/foto/hero.jpg",
+    portraet: "assets/img/foto/portraet.jpg",
+    hochzeit: ""
   }
 };

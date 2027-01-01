@@ -197,14 +197,25 @@ a{color:inherit}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;isolation:isolate}
-.hero__media{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
+.hero__media{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:right center}
 .hero__scrim{
   position:absolute;inset:0;z-index:-1;
   background:
-    linear-gradient(to right,rgba(8,8,10,.94) 0%,rgba(8,8,10,.72) 45%,rgba(8,8,10,.35) 100%),
-    linear-gradient(to top,var(--black) 2%,rgba(10,10,10,0) 45%);
+    linear-gradient(to right,
+      rgba(8,8,10,.97) 0%, rgba(8,8,10,.93) 38%,
+      rgba(8,8,10,.62) 62%, rgba(8,8,10,.30) 100%),
+    linear-gradient(to top,var(--black) 3%,rgba(10,10,10,0) 42%);
 }
 .hero__inner{max-width:var(--wrap);margin:0 auto;padding:120px var(--pad) 130px;width:100%}
+/* Der Claim ist lang und das Motiv steht rechts: kleinere Headline,
+   damit das Gesicht frei bleibt. */
+.hero .display{font-size:clamp(2rem,5.4vw,4.6rem)}
+.hero .lead{max-width:44ch}
+@media (max-width:760px){
+  .hero__media{background-position:72% center}
+  .hero__scrim{background:
+    linear-gradient(to bottom,rgba(8,8,10,.82) 0%,rgba(8,8,10,.88) 55%,var(--black) 96%)}
+}
 .hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
 
 /* Lauftext unten */
