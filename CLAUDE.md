@@ -68,9 +68,11 @@ TXT-Record der Facebook-Verifizierung.
 
 ## Ablauf bei einem neuen Lied
 
-1. Eintrag in `songlinks.json` unter `lieder` ergänzen.
-2. `python3 tools/build-songlinks.py`
-3. Erzeugte Seiten unter `lied/` mitcommitten.
+Serik pflegt das selbst über die GitHub-Weboberfläche: nur `songlinks.json`
+bearbeiten und committen. Der Workflow erzeugt die Seiten unter `lied/` und
+schreibt sie ins Repository zurück. Diesen Weg nicht abschaffen.
+
+Lokal: `python3 tools/build-songlinks.py`, erzeugte Seiten mitcommitten.
 
 Der Kurzname ist frei wählbar, solange er nur `a–z`, `0–9` und Bindestriche
 enthält. Das angehängte Kürzel (`silvester-k7m`) hält Adressen auseinander

@@ -96,14 +96,59 @@ Adressen nach dem Muster `/lied/<kurzname>/` leiten sofort zu einem Video
 weiter. Sie sind für die QR-Codes im gedruckten Songbook gedacht, stehen
 nirgends verlinkt und tragen `noindex`.
 
-**Neues Lied eintragen:**
+### Neues Lied eintragen — im Browser, ohne Programme
 
-1. In `songlinks.json` unter `lieder` ergänzen:
+Das geht komplett auf github.com, ohne irgendetwas zu installieren.
+
+1. **[songlinks.json öffnen](https://github.com/ulikeevents/tamada.serik/edit/main/songlinks.json)**
+   (oder im Repo auf die Datei klicken und auf den Stift oben rechts)
+
+2. Bei `"lieder"` eine Zeile ergänzen. **Komma hinter der vorherigen Zeile
+   nicht vergessen:**
+
    ```json
-   "silvester-k7m": { "titel": "Silvester", "url": "https://www.youtube.com/watch?v=…" }
+   "lieder": {
+     "silvester-k7m": { "titel": "Silvester", "url": "https://…" },
+     "pflege-49e":    { "titel": "In der Pflege", "url": "https://…" },
+     "neuer-name-x4k": { "titel": "Mein neues Lied", "url": "https://youtube.com/shorts/ABC" }
+   }
    ```
-2. `python3 tools/build-songlinks.py`
-3. Die erzeugten Dateien unter `lied/` mitcommitten.
+
+3. Unten **„Commit changes"** klicken.
+
+Fertig. GitHub erzeugt die Seite selbst und veröffentlicht sie — nach etwa
+einer Minute ist `tamadaserik.com/lied/neuer-name-x4k/` erreichbar.
+
+**Den Kurznamen frei wählen**, nur Kleinbuchstaben, Ziffern und Bindestriche.
+Das angehängte Kürzel (`-x4k`) hält Adressen auseinander und macht sie schwer
+zu erraten — einfach drei zufällige Zeichen.
+
+**Ein Lied ohne `url`** ist erlaubt: `{ "titel": "Kommt bald", "url": "" }`.
+Die Adresse existiert dann schon und zeigt einen freundlichen Hinweis. So lässt
+sich ein QR-Code drucken, bevor das Video online ist.
+
+**Ziel später ändern:** einfach die `url` überschreiben. Der Kurzname bleibt,
+gedruckte Codes funktionieren weiter.
+
+#### Wenn etwas schiefgeht
+
+Ein Tippfehler im JSON oder ein gelöschter Eintrag lässt die Veröffentlichung
+fehlschlagen — **die Website bleibt dann unverändert online**, es geht nichts
+kaputt. Nachsehen kannst du unter
+**[Actions](https://github.com/ulikeevents/tamada.serik/actions)**: ein rotes
+Kreuz heißt, die Änderung kam nicht durch. Die Fehlermeldung sagt, woran es lag.
+
+Häufigste Ursachen: fehlendes oder zu viel gesetztes Komma, oder eine Adresse
+aus `songlinks.json` entfernt (das verhindert das Skript absichtlich).
+
+### Am eigenen Rechner
+
+Wer Python hat, kann es auch lokal erzeugen:
+
+```bash
+python3 tools/build-songlinks.py          # Seiten erzeugen
+python3 tools/build-songlinks.py --check  # nur prüfen
+```
 
 Ein Eintrag ohne `url` erzeugt die Adresse trotzdem — sie zeigt dann einen
 freundlichen Hinweis statt weiterzuleiten. So kann ein QR-Code schon gedruckt

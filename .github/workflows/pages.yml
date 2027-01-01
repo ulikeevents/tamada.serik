@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write      # darf erzeugte Songlink-Seiten zurueckschreiben
   pages: write
   id-token: write
 
@@ -23,10 +23,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Gedruckte QR-Adressen duerfen nicht veralten: bricht ab, wenn die
-      # Seiten unter lied/ nicht zum Stand von songlinks.json passen.
-      - name: Songlinks pruefen
-        run: python3 tools/build-songlinks.py --check
+      # Songlink-Seiten aus songlinks.json erzeugen. Dadurch genuegt es,
+      # songlinks.json im Browser zu bearbeiten — den Rest macht GitHub.
+      #
+      # Das Skript bricht ab, wenn eine bereits erzeugte Adresse aus
+      # songlinks.json verschwunden ist. Dann schlaegt dieser Schritt
+      # fehl, es wird nichts veroeffentlicht und die Seite bleibt auf
+      # ihrem letzten Stand. Genau so ist es gewollt: gedruckte QR-Codes
+      # sollen nicht ins Leere zeigen.
+      - name: Songlink-Seiten erzeugen
+        run: python3 tools/build-songlinks.py
+
+      # Neu erzeugte Seiten gehoeren ins Repository, nicht nur ins
+      # Veroeffentlichungs-Artefakt: eine gedruckte Adresse darf nicht
+      # davon abhaengen, dass ein Build laeuft.
+      - name: Erzeugte Seiten zuruecklegen
+        run: |
+          if [ -n "$(git status --porcelain lied/)" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add lied/
+            git commit -m "Songlink-Seiten aus songlinks.json erzeugt"
+            git push
+            echo "Seiten unter lied/ wurden neu erzeugt und committet."
+          else
+            echo "Seiten unter lied/ waren bereits aktuell."
+          fi
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
