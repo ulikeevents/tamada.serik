@@ -10,11 +10,10 @@
     "Nach jeder Änderung:  python3 tools/build-songlinks.py",
     "Danach die erzeugten Seiten unter lied/ mit committen."
   ],
-
   "lieder": {
     "silvester-k7m": {
       "titel": "Silvester",
-      "url": ""
+      "url": "https://www.youtube.com/shorts/qU1qwJqkDaA"
     }
   }
 }
