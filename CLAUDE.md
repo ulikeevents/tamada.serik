@@ -1,8 +1,14 @@
 # Projektregeln — tamada.serik
 
 Statische Website, kein Build-Schritt. Veröffentlicht über GitHub Pages aus
-`main` unter `https://ulikeevents.github.io/tamada.serik/`, später unter einer
-eigenen Domain.
+`main`. Eigene Domain: **`tamadaserik.com`** (Apex, in `CNAME` hinterlegt),
+registriert bei STRATO. `www.tamadaserik.com` leitet GitHub selbst auf den
+Apex um. Die alte Adresse `ulikeevents.github.io/tamada.serik/` leitet
+ebenfalls auf die eigene Domain weiter.
+
+Der Apex ist bewusst die Hauptadresse: Die QR-Adressen im gedruckten
+Songbook werden dadurch so kurz wie möglich — `tamadaserik.com/lied/…`
+statt mit `www.` davor.
 
 ---
 
